@@ -69,6 +69,24 @@ svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
 .btn-ghost { border-color: var(--border-strong); color: var(--text); background: var(--surface); }
 .btn-ghost:hover { border-color: var(--faint); }
 
+/* Resume PDF menu */
+.resume-menu { position: relative; display: inline-flex; }
+.resume-list {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 30;
+  min-width: 200px; padding: 6px; display: grid; gap: 2px;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px;
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / .35);
+}
+.resume-list[hidden] { display: none; }
+.resume-list.align-right { left: auto; right: 0; }
+.resume-list.open-up { top: auto; bottom: calc(100% + 6px); }
+.resume-item {
+  display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px;
+  border-radius: 7px; font-size: 14.5px; font-weight: 600; text-decoration: none; white-space: nowrap; color: var(--text);
+}
+.resume-item:hover, .resume-item:focus-visible { background: var(--surface-2); }
+.resume-item svg { color: var(--muted); }
+
 /* Nav */
 .nav {
   position: sticky; top: 0; z-index: 20;

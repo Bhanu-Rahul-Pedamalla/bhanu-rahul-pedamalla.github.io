@@ -32,6 +32,17 @@
     var d = new Date(iso);
     return isNaN(d) ? "" : MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
   }
+  // Resume button: a plain link to the PDF that app.js turns into an Open / Download menu.
+  var resumeMenus = 0;
+  function resumeMenu(url) {
+    var id = "resume-menu-" + (++resumeMenus);
+    return '<div class="resume-menu">' +
+      '<a class="btn btn-ghost resume-toggle" href="' + esc(url) + '" aria-controls="' + id + '">' + I.down + "Resume PDF</a>" +
+      '<div class="resume-list" id="' + id + '" hidden>' +
+        a(url, I.out + "Open resume", "resume-item") +
+        '<a class="resume-item" href="' + esc(url) + '" download="Bhanu_Pedamalla_Resume.pdf">' + I.down + "Download resume</a>" +
+      "</div></div>";
+  }
   function byId(r, id) { return r.projects.filter(function (p) { return p.id === id; })[0]; }
   function repoUrl(r, repo) { return "https://github.com/" + r.site.github + "/" + repo; }
   function ghUrl(r) { return "https://github.com/" + r.site.github; }
@@ -69,7 +80,7 @@
       '<div class="cta">' +
         a(ghUrl(r), I.github + "github.com/" + esc(s.github), "btn btn-primary") +
         a("mailto:" + b.email, I.mail + "Email me", "btn btn-outline", false) +
-        a(b.resumePdf, I.down + "Resume PDF", "btn btn-ghost", false) +
+        resumeMenu(b.resumePdf) +
       "</div>" +
       '<p class="facts">' + [b.location, b.relocation, b.workAuthorization].filter(Boolean).map(esc).join('<span aria-hidden="true">·</span>') + "</p>" +
       "</section>";
@@ -230,7 +241,7 @@
       a("mailto:" + b.email, esc(b.email), "contact-mail", false) +
       '<div class="cta">' +
         a(ghUrl(r), I.github + "GitHub", "btn btn-primary") +
-        a(b.resumePdf, I.down + "Resume PDF", "btn btn-ghost", false) +
+        resumeMenu(b.resumePdf) +
       "</div></section>";
   }
 
@@ -243,6 +254,7 @@
   var SECTIONS = { proof: proof, work: work, product: product, principles: principles, more: more, experience: experience, stack: stack, contact: contact };
 
   function page(r, gh, year) {
+    resumeMenus = 0;
     var order = r.site.sections || Object.keys(SECTIONS);
     return nav(r) + "<main>" + hero(r) +
       order.map(function (k) { return SECTIONS[k] ? SECTIONS[k](r, gh) : ""; }).join("") +
